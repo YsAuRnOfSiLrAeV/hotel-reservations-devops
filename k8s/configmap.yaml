@@ -9,5 +9,7 @@ data:
   DB_NAME: reservations_db
   KAFKA_BOOTSTRAP_SERVERS: kafka:9092
   KAFKA_RESERVATIONS_TOPIC: reservations
+  # Keep equal to the audit replicas in audit.yaml: each consumer owns one partition.
+  KAFKA_TOPIC_PARTITIONS: "2"
   AUDIT_SERVICE_GROUP_ID: audit-service
   KAFKA_MAX_BLOCK_MS: "3000"
