@@ -1,0 +1,63 @@
+# One-shot setup jobs. Both are idempotent and retry until their dependency is up.
+# ttlSecondsAfterFinished removes a finished Job, so the next `kubectl apply -k`
+# simply creates it again instead of failing on the immutable Job spec.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+spec:
+  backoffLimit: 10
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: migrate
+    spec:
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: migrate
+          image: ghcr.io/ysaurnofsilraev/hotel-reservations-reservation
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "app.common.db"]
+          envFrom:
+            - configMapRef: { name: app-config }
+            - secretRef: { name: app-secrets }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+---
+# Creates the topic before the audit consumers need it. Without it a consumer that
+# subscribes before the first event only sees the topic after a metadata refresh
+# (up to 5 minutes).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kafka-topic
+spec:
+  backoffLimit: 10
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: kafka-topic
+    spec:
+      restartPolicy: OnFailure
+      enableServiceLinks: false
+      containers:
+        - name: create-topic
+          image: apache/kafka:3.7.0
+          command:
+            - sh
+            - -c
+            - >-
+              /opt/kafka/bin/kafka-topics.sh --bootstrap-server "$KAFKA_BOOTSTRAP_SERVERS"
+              --create --if-not-exists --topic "$KAFKA_RESERVATIONS_TOPIC"
+              --partitions 2 --replication-factor 1
+          envFrom:
+            - configMapRef: { name: app-config }
+          resources:
+            requests: { cpu: 50m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }

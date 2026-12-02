@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: hotel
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - postgres.yaml
+  - kafka.yaml
+  - jobs.yaml
+  - reservation.yaml
+  - audit.yaml
+
+# Deploy = change newTag to the sha tag built by CI on main, then kubectl apply -k k8s/
+images:
+  - name: ghcr.io/ysaurnofsilraev/hotel-reservations-reservation
+    newTag: sha-c0fd241
+  - name: ghcr.io/ysaurnofsilraev/hotel-reservations-audit
+    newTag: sha-c0fd241

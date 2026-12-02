@@ -1,0 +1,104 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservation
+  labels:
+    app: reservation
+spec:
+  # NodePort 30080 is mapped to localhost:8080 by the kind control-plane node.
+  type: NodePort
+  selector:
+    app: reservation
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+      nodePort: 30080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservation
+  labels:
+    app: reservation
+spec:
+  # 3 replicas on 2 app nodes: losing a node still leaves at least one pod,
+  # and a rolling update or a drain keeps at least 2 serving.
+  replicas: 3
+  selector:
+    matchLabels:
+      app: reservation
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: reservation
+    spec:
+      nodeSelector:
+        tier: app
+      # Spread pods over the app nodes. ScheduleAnyway instead of DoNotSchedule:
+      # a cordoned node still counts as a domain with 0 pods, so DoNotSchedule
+      # would leave replacement pods Pending and block a drain against the PDB.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: reservation
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: reservation
+          image: ghcr.io/ysaurnofsilraev/hotel-reservations-reservation
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: { name: app-config }
+            - secretRef: { name: app-secrets }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          # Readiness: the database answers. Fails fast so a bad pod leaves the Service quickly.
+          readinessProbe:
+            httpGet: { path: /ready, port: 8000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          # Liveness: the process answers. No dependencies, so a DB outage never causes restarts.
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          # docker stats in compose: about 64 MiB idle and well under 0.1 CPU.
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: reservation
+spec:
+  # A drain may evict only one of the 3 pods at a time.
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: reservation
