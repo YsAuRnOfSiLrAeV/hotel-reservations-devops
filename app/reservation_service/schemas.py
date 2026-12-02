@@ -22,3 +22,13 @@ class ReservationCreate(BaseModel):
 class ReservationResponse(BaseModel):
     reservation_id: str
     status: str
+
+
+class ReservationDetails(BaseModel):
+    reservation_id: str
+    room: str
+    start_time: datetime
+    end_time: datetime
+    guest: Guest
+    source: str
+    created_at: datetime

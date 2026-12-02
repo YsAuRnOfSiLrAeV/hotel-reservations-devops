@@ -13,6 +13,31 @@ from app.common.logging import logger
 router = APIRouter(prefix="/reservations", tags=["reservations"])
 
 
+@router.get("/{reservation_id}", response_model=schemas.ReservationDetails)
+def get_reservation(
+    reservation_id: str,
+    db: Session = Depends(get_db),
+) -> schemas.ReservationDetails:
+    """Returns one reservation by its external reservation_id, or 404."""
+    reservation = repository.get_reservation_by_reservation_id(db=db, reservation_id=reservation_id)
+    if reservation is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Reservation not found")
+
+    return schemas.ReservationDetails(
+        reservation_id=reservation.reservation_id,
+        room=reservation.room,
+        start_time=reservation.start_time,
+        end_time=reservation.end_time,
+        guest=schemas.Guest(
+            first_name=reservation.guest_first_name,
+            last_name=reservation.guest_last_name,
+            email=reservation.guest_email,
+        ),
+        source=reservation.source,
+        created_at=reservation.payload_created_at,
+    )
+
+
 @router.post(
     "",
     response_model=schemas.ReservationResponse,
