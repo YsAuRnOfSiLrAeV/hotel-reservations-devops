@@ -34,7 +34,8 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
       # Tests use SQLite and a mocked Kafka producer, so no services are needed.
-      - run: pytest --junitxml=reports/junit.xml
+      # python -m adds the repo root to sys.path, so "import app" works.
+      - run: python -m pytest --junitxml=reports/junit.xml
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
