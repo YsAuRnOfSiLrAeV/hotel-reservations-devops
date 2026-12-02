@@ -40,7 +40,7 @@ services:
     entrypoint: ["sh", "-c"]
     command:
       - /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists
-        --topic "$${KAFKA_RESERVATIONS_TOPIC}" --partitions 2 --replication-factor 1
+        --topic "$${KAFKA_RESERVATIONS_TOPIC}" --partitions "$${KAFKA_TOPIC_PARTITIONS:-2}" --replication-factor 1
     restart: "no"
     depends_on:
       kafka:
@@ -76,6 +76,8 @@ services:
       context: .
       target: audit
     env_file: .env
+    # Keep replicas equal to KAFKA_TOPIC_PARTITIONS in .env: each consumer in the
+    # group owns one partition, an extra consumer would get none and sit idle.
     deploy:
       replicas: 2
     depends_on:
