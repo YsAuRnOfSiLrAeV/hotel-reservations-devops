@@ -32,6 +32,20 @@ services:
       retries: 15
       start_period: 15s
 
+  # Create the topic up front. Otherwise the audit consumer subscribes to a topic that
+  # does not exist yet and only notices it after its metadata refresh (up to 5 min).
+  kafka-init:
+    image: apache/kafka:3.7.0
+    env_file: .env
+    entrypoint: ["sh", "-c"]
+    command:
+      - /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists
+        --topic "$${KAFKA_RESERVATIONS_TOPIC}" --partitions 2 --replication-factor 1
+    restart: "no"
+    depends_on:
+      kafka:
+        condition: service_healthy
+
   # One-shot schema creation, the services start only after it succeeded.
   migrate:
     build:
@@ -62,11 +76,13 @@ services:
       context: .
       target: audit
     env_file: .env
+    deploy:
+      replicas: 2
     depends_on:
       migrate:
         condition: service_completed_successfully
-      kafka:
-        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:
