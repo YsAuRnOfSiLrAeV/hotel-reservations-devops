@@ -24,6 +24,9 @@ class Settings:
         "KAFKA_RESERVATIONS_TOPIC",
         "reservations",
     )
+    # How long send() may block waiting for broker metadata. Kept short so a
+    # Kafka outage fails the request fast instead of hanging for 60 s.
+    kafka_max_block_ms: int = int(os.getenv("KAFKA_MAX_BLOCK_MS", "3000"))
 
     # Services settings
     reservation_service_port: int = int(

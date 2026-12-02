@@ -54,4 +54,8 @@ def init_db() -> None:
 if __name__ == "__main__":
     # Allows to create the schema by command:
     # python -m app.common.db
-    init_db()
+    # Under -m this file runs as __main__, while the models register on the Base of the
+    # imported app.common.db module. Call init_db from that module so create_all sees them.
+    from app.common import db as imported_db
+
+    imported_db.init_db()
