@@ -22,6 +22,7 @@ def get_kafka_producer() -> KafkaProducer:
     if _producer is None:
         _producer = KafkaProducer(
             bootstrap_servers=settings.kafka_bootstrap_servers,
+            max_block_ms=settings.kafka_max_block_ms,
             # Use default=str so that datetime and other non-JSON-serializable
             # objects are converted to strings (e.g. ISO format) before sending.
             value_serializer=lambda v: json.dumps(v, default=str).encode("utf-8"),
