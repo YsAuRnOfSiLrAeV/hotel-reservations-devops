@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+.venv311/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Test artifacts and local DB
+.pytest_cache/
+test.db
+
+# IDE
+.vscode/
+
+# Environment variables
+.env
+# Test reports
+reports/
+
+# Local env files
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
