@@ -1,0 +1,13 @@
+# Non-secret configuration shared by all app pods.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: reservations_db
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_RESERVATIONS_TOPIC: reservations
+  AUDIT_SERVICE_GROUP_ID: audit-service
+  KAFKA_MAX_BLOCK_MS: "3000"

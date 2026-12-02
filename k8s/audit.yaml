@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audit
+  labels:
+    app: audit
+spec:
+  # Same consumer group, topic has 2 partitions: each replica owns one partition.
+  # If one replica dies, Kafka rebalances and the other takes both.
+  replicas: 2
+  selector:
+    matchLabels:
+      app: audit
+  template:
+    metadata:
+      labels:
+        app: audit
+    spec:
+      nodeSelector:
+        tier: app
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: audit
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: audit
+          image: ghcr.io/ysaurnofsilraev/hotel-reservations-audit
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: app-config }
+            - secretRef: { name: app-secrets }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          # No HTTP probes: the consumer has no HTTP server. If the consume loop
+          # crashes (for example Kafka unreachable at start) the process exits
+          # and the kubelet restarts the container.
+          # docker stats in compose: about 46 MiB per consumer.
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+      volumes:
+        - name: tmp
+          emptyDir: {}
