@@ -1,0 +1,21 @@
+$ kubectl get nodes,pods,svc -n hotel -o wide
+NAME                       STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+node/hotel-control-plane   Ready    control-plane   17m   v1.37.0   172.26.0.5    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+node/hotel-worker          Ready    <none>          17m   v1.37.0   172.26.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+node/hotel-worker2         Ready    <none>          17m   v1.37.0   172.26.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+node/hotel-worker3         Ready    <none>          17m   v1.37.0   172.26.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+NAME                              READY   STATUS      RESTARTS   AGE     IP            NODE            NOMINATED NODE   READINESS GATES
+pod/audit-c98ff4c49-mnwfv         1/1     Running     0          63s     10.244.1.19   hotel-worker2   <none>           <none>
+pod/audit-c98ff4c49-q7shp         1/1     Running     0          5m55s   10.244.1.7    hotel-worker2   <none>           <none>
+pod/kafka-0                       1/1     Running     0          17m     10.244.4.4    hotel-worker    <none>           <none>
+pod/kafka-topic-lcsq9             0/1     Completed   0          116s    10.244.1.18   hotel-worker2   <none>           <none>
+pod/postgres-0                    1/1     Running     0          17m     10.244.4.5    hotel-worker    <none>           <none>
+pod/reservation-d665874cf-qpbqh   1/1     Running     0          20s     10.244.2.19   hotel-worker3   <none>           <none>
+pod/reservation-d665874cf-s42kh   1/1     Running     0          48s     10.244.1.21   hotel-worker2   <none>           <none>
+pod/reservation-d665874cf-tpgp9   1/1     Running     0          63s     10.244.1.20   hotel-worker2   <none>           <none>
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/kafka         ClusterIP   10.96.159.34    <none>        9092/TCP       17m   app=kafka
+service/postgres      ClusterIP   10.96.108.251   <none>        5432/TCP       17m   app=postgres
+service/reservation   NodePort    10.96.7.217     <none>        80:30080/TCP   17m   app=reservation

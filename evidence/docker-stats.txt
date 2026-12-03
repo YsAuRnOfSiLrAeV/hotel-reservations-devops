@@ -1,0 +1,7 @@
+$ docker stats --no-stream   (compose stack, after 5 POST requests)
+NAME                  CPU %     MEM USAGE / LIMIT
+final-audit-1         0.20%     46.04MiB / 7.644GiB
+final-reservation-1   0.34%     63.69MiB / 7.644GiB
+final-audit-2         0.18%     46.73MiB / 7.644GiB
+final-postgres-1      0.02%     37.74MiB / 7.644GiB
+final-kafka-1         29.37%    292.7MiB / 7.644GiB

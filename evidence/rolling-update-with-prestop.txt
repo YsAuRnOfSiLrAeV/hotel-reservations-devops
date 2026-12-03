@@ -1,0 +1,29 @@
+=== 01:00:39 deploy with preStop sleep 5s, image sha-dc5912b
+job.batch "migrate" deleted
+job.batch "kafka-topic" deleted
+$ kubectl apply -k k8s/
+deployment.apps/reservation configured
+statefulset.apps/kafka configured
+statefulset.apps/postgres configured
+poddisruptionbudget.policy/reservation configured
+job.batch/kafka-topic created
+job.batch/migrate created
+deployment "reservation" successfully rolled out
+ghcr.io/ysaurnofsilraev/hotel-reservations-reservation:sha-dc5912b
+
+=== 01:01:20 rollback
+$ kubectl -n hotel rollout undo deploy/reservation
+deployment.apps/reservation rolled back
+deployment "reservation" successfully rolled out
+ghcr.io/ysaurnofsilraev/hotel-reservations-reservation:sha-c0fd241
+$ kubectl -n hotel rollout history deploy/reservation
+deployment.apps/reservation 
+REVISION  CHANGE-CAUSE
+2         <none>
+4         <none>
+5         <none>
+
+requests: 125, HTTP 200: 125, failed: 0
+check interval: avg 0.73 s, max 0.96 s, covering 90 s
+availability: 100.00 %
+no failed requests, normal interval between checks only

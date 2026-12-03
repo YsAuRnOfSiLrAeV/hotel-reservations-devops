@@ -1,0 +1,52 @@
+
+=== 01:03:14 before: pods and nodes
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+reservation-d665874cf-8ttd7   1/1     Running   0          46s   10.244.1.17   hotel-worker2   <none>           <none>
+reservation-d665874cf-bx6fv   1/1     Running   0          35s   10.244.2.17   hotel-worker3   <none>           <none>
+reservation-d665874cf-vr8tx   1/1     Running   0          20s   10.244.2.18   hotel-worker3   <none>           <none>
+
+=== 01:03:20 draining hotel-worker3 (the app node with the most reservation pods)
+node/hotel-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-xwgx4, kube-system/kube-proxy-8ctrs
+evicting pod hotel/audit-c98ff4c49-gmpd9
+evicting pod hotel/reservation-d665874cf-vr8tx
+evicting pod hotel/reservation-d665874cf-bx6fv
+evicting pod hotel/migrate-d2bl5
+pod/migrate-d2bl5 evicted
+error when evicting pods/"reservation-d665874cf-bx6fv" -n "hotel" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod hotel/reservation-d665874cf-bx6fv
+error when evicting pods/"reservation-d665874cf-bx6fv" -n "hotel" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/reservation-d665874cf-vr8tx evicted
+evicting pod hotel/reservation-d665874cf-bx6fv
+error when evicting pods/"reservation-d665874cf-bx6fv" -n "hotel" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod hotel/reservation-d665874cf-bx6fv
+pod/reservation-d665874cf-bx6fv evicted
+pod/audit-c98ff4c49-gmpd9 evicted
+node/hotel-worker3 drained
+
+=== 01:03:54 after drain: all reservation pods now on the other app node
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+reservation-d665874cf-8ttd7   1/1     Running   0          87s   10.244.1.17   hotel-worker2   <none>           <none>
+reservation-d665874cf-s42kh   1/1     Running   0          19s   10.244.1.21   hotel-worker2   <none>           <none>
+reservation-d665874cf-tpgp9   1/1     Running   0          34s   10.244.1.20   hotel-worker2   <none>           <none>
+
+=== 01:04:00 uncordon hotel-worker3
+node/hotel-worker3 uncordoned
+
+=== 01:04:03 deleting pod reservation-d665874cf-8ttd7
+pod "reservation-d665874cf-8ttd7" deleted
+Waiting for deployment "reservation" rollout to finish: 2 of 3 updated replicas are available...
+Waiting for deployment "reservation" rollout to finish: 2 of 3 updated replicas are available...
+deployment "reservation" successfully rolled out
+
+=== 01:04:22 after: pods
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+reservation-d665874cf-qpbqh   1/1     Running   0          19s   10.244.2.19   hotel-worker3   <none>           <none>
+reservation-d665874cf-s42kh   1/1     Running   0          47s   10.244.1.21   hotel-worker2   <none>           <none>
+reservation-d665874cf-tpgp9   1/1     Running   0          62s   10.244.1.20   hotel-worker2   <none>           <none>
+
+=== 01:04:22 result from evidence/failover.log
+requests: 90, HTTP 200: 90, failed: 0
+check interval: avg 0.75 s, max 0.99 s, covering 67 s
+availability: 100.00 %
+no failed requests, normal interval between checks only

@@ -29,3 +29,6 @@ reports/
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+# Default output of scripts/watch.sh (copies for the write-up live in evidence/)
+/failover.log

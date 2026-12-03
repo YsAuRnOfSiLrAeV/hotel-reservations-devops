@@ -1,0 +1,5 @@
+$ python scripts/failover-gap.py evidence/failover.log
+requests: 90, HTTP 200: 90, failed: 0
+check interval: avg 0.75 s, max 0.99 s, covering 67 s
+availability: 100.00 %
+no failed requests, normal interval between checks only
