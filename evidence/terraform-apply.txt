@@ -1,0 +1,78 @@
+$ terraform apply -auto-approve
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # kind_cluster.this will be created
+  + resource "kind_cluster" "this" {
+      + client_certificate     = (known after apply)
+      + client_key             = (known after apply)
+      + cluster_ca_certificate = (known after apply)
+      + completed              = (known after apply)
+      + context_name           = (known after apply)
+      + endpoint               = (known after apply)
+      + id                     = (known after apply)
+      + kubeconfig             = (known after apply)
+      + kubeconfig_path        = "C:\\Users\\User\\.kube\\config"
+      + name                   = "hotel"
+      + node_image             = (known after apply)
+      + wait_for_ready         = true
+
+      + kind_config {
+          + api_version = "kind.x-k8s.io/v1alpha4"
+          + kind        = "Cluster"
+
+          + node {
+              + role = "control-plane"
+
+              + extra_port_mappings {
+                  + container_port = 30080
+                  + host_port      = 8080
+                  + listen_address = "127.0.0.1"
+                }
+            }
+          + node {
+              + labels = {
+                  + "tier" = "data"
+                }
+              + role   = "worker"
+            }
+          + node {
+              + labels = {
+                  + "tier" = "app"
+                }
+              + role   = "worker"
+            }
+          + node {
+              + labels = {
+                  + "tier" = "app"
+                }
+              + role   = "worker"
+            }
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + context_name    = "kind-hotel"
+  + endpoint        = (known after apply)
+  + kubeconfig_path = "C:\\Users\\User\\.kube\\config"
+kind_cluster.this: Creating...
+kind_cluster.this: Still creating... [00m10s elapsed]
+kind_cluster.this: Still creating... [00m20s elapsed]
+kind_cluster.this: Still creating... [00m30s elapsed]
+kind_cluster.this: Still creating... [00m40s elapsed]
+kind_cluster.this: Still creating... [00m50s elapsed]
+kind_cluster.this: Creation complete after 59s [id=hotel-]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+context_name = "kind-hotel"
+endpoint = "https://127.0.0.1:64683"
+kubeconfig_path = "C:\\Users\\User\\.kube\\config"

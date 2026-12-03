@@ -1,0 +1,167 @@
+$ terraform destroy -auto-approve
+kind_cluster.this: Refreshing state... [id=hotel-]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # kind_cluster.this will be destroyed
+  - resource "kind_cluster" "this" {
+      - client_certificate     = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDKTCCAhGgAwIBAgIIUIMlRzVGrdswDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMDIyMzA1MTdaFw0yNzEyMDIyMzEwMTdaMDwx
+            HzAdBgNVBAoTFmt1YmVhZG06Y2x1c3Rlci1hZG1pbnMxGTAXBgNVBAMTEGt1YmVy
+            bmV0ZXMtYWRtaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCvT2UM
+            /T8/P0jf8RbUvnEbBsh0mwF61rrWctT44eosp+E05VINUyaYEQbeAL9reudotwvK
+            Cd+xP6wigmhWfPgP2TOd42WnAsxDee7fEmZ1LaHh+WcmRGKis5F0+zLtP4ViheCt
+            KV+eIjJ65HDtf8V3MAKeJ9f2D+yq5CvfCq1IL3UuFeqvjdOdJHkU/BLHFGLrTQmK
+            T38MEK3ThynS2dBlD8ukonQRocA9TnEi6wUeBlQXQc0PHMGKpA2EsjHVbY1b7Q9u
+            v4YxxcRI6cX+M6tbn/zyiWIAkcWKHhuKd35bwsm7n2dFZxV9XOg4kO5zaFEXOXPC
+            9GT1YdcQBaXXP12/AgMBAAGjVjBUMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAK
+            BggrBgEFBQcDAjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFCJBKDP38TlGtBG0
+            n4OFH8wE2qy4MA0GCSqGSIb3DQEBCwUAA4IBAQBypT5H4dlDETwbl39/yFUQo7YF
+            ppZpCf0nCPv38ZAdcbNTYK2Wdx+7AChmGRTr5J0JWvkweTGJ/lyGlkCzlvxSluu+
+            oQuEX9a4fnf3gcSGqhRK6TCDtqPRFjEpAxUB6c3hQPMTP3gk7uuG8HZ6ifrLNjEf
+            9PRBcd/leZ7T2fc0Nx8bu4FxQWIPSXwBk5B5Q5rcaFgULxIJocGFW2jEx2hIf8H+
+            0TCXJhs0JTVZHSpqy9SZPYlxVPFyQjm9mCD7trJaJohRh1b1eErJvmxIAK7wEl+G
+            4fHGnyyFCBY9dz+tHfp6/FBBxgeheGfanefLVoY3+uJ9IF21uW8nKrlEnBji
+            -----END CERTIFICATE-----
+        EOT -> null
+      - client_key             = <<-EOT
+            -----BEGIN RSA PRIVATE KEY-----
+            MIIEowIBAAKCAQEAr09lDP0/Pz9I3/EW1L5xGwbIdJsBeta61nLU+OHqLKfhNOVS
+            DVMmmBEG3gC/a3rnaLcLygnfsT+sIoJoVnz4D9kzneNlpwLMQ3nu3xJmdS2h4fln
+            JkRiorORdPsy7T+FYoXgrSlfniIyeuRw7X/FdzACnifX9g/squQr3wqtSC91LhXq
+            r43TnSR5FPwSxxRi600Jik9/DBCt04cp0tnQZQ/LpKJ0EaHAPU5xIusFHgZUF0HN
+            DxzBiqQNhLIx1W2NW+0Pbr+GMcXESOnF/jOrW5/88oliAJHFih4bind+W8LJu59n
+            RWcVfVzoOJDuc2hRFzlzwvRk9WHXEAWl1z9dvwIDAQABAoIBABu7RHHkkZ+wpBeA
+            rKrkoUG0Nft0FazX0OBhc90W55M+zzot2GfxMla1ws9VcPJQk9CVvBCutSr1toYS
+            +OxNgnQHWMnuEcN0htlZrXauE3UPzd7QNAfyo2O3YhgOMIUlGjV2lg7uT4jVQgT8
+            o/x9zL/I4XEhPmFXLYnu5B25M6YKULzSPjsCS2RhWwxrOvgUBCT/Qm+VBxLH/+Bo
+            /R+rLdH3TtEz1G7wA2X5OplO1fothGjcDnjCD/gz3JNLYNmtMSfN0pHsk1KqEe81
+            TVHDRNsxBe0/XFD6Z6AqiWshmTOcZ84c0a9QzJmVASRSsFlVkm4ChHgdXUQYjcc4
+            mpsAzRkCgYEAy7Mgdoikmm9i8eXptEaEzaow1OtT44Kd/ruigksnhCh915WVQ0bd
+            aw5bY9MNO7vki/sMoHJrx/EyvHxFTYqyDTFB4N672Dx9Oc8Zoz5Vkm2qWQb6pUDA
+            E6e5q2Xwk9tq+Mu9TWhGeYZ3h+Y0+fmaQ3iZi+ePut74w1c9KojjUTUCgYEA3FJD
+            lVvduxm8Tp23ryTyjM8KMXB/bmbGs1SeUD8D7FjkBBjdGJ9kyMzAams3XlXryWKM
+            dV1KDudOYWBWEjiOiZmLSwQYlsob55B53hMYe5gm2h3Aumtyj0Y5oR5aaOD0Y45A
+            4W9tA4VD4tHuZZ83xd60yOZveIpgb/VfRBNuJaMCgYEAlLT8agxvPl86uKXD61vf
+            79TjOU1jPKBKf4CzrrL28kAtPolxImBFnLYqecHF02nj+10XZrqhfKHVDE0cuvMZ
+            8Q+YrHVuZPoj4WQTr1z+U5vD1KKHsMSIdNDpdvtAmnCAs4jpde0+JdHIyWmCG0vh
+            Foigb8Zo41+L8+9oM/kjGlECgYA9F/6vowrIQCmsbyWpRoiPrTW5YeWkOpGs1rET
+            tXWkCz4nOLHOixyKZeSRXeu7l/3LGS2zucu4eEGO1QTpBo/X7iDnC1q6LY8xVinE
+            /+yRES7s2sU/rF3XBvUiDWWqoX6DQMYS/S/wgvrBIc+GlHEFyGy/LM8KUOzO/u6M
+            1Qp9GwKBgDy6ka0bB6hEmFUFQrH456WsEB2DSNfmE49o//iABXCrn/iIjSml68Md
+            uOxzexG8zprCj6v6gyRw7bZ5HoX1rxsT1N60ZXGOQ6Gwwe72YtPUOtjGOKt+S2EX
+            dMotqGvwMqOc0SK6Zr+zI4bu9tq9ourPKppRvJ0RJ7AjePJoftpT
+            -----END RSA PRIVATE KEY-----
+        EOT -> null
+      - cluster_ca_certificate = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDBTCCAe2gAwIBAgIIBV22BkT1ct8wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMDIyMzA1MTdaFw0zNjExMjkyMzEwMTdaMBUx
+            EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+            AoIBAQC5YqiojrgLTxMYAO9RnpNXQisfE+tLeh4fvk7l13WXzwsuGwIHO/XFh68E
+            rOwDorVazyZikwJhMaD6nXOI/qrRXBDMLwTPbVBGMPGCRi0+MzcRLewz9TVxUO9z
+            L+4wVjKIXNSvRBEDz9qbQuFaB94I0tuAl4KLHnV+uZ6UaGi+dxRAIWQ7AWph3VjU
+            yyFN5jO578NXbja/3tgqg1M0oEK+lEEQwXSYZ/Y8JNdbc0GmSxuH8hTE3i1bpBS1
+            meq86toB2ktzRRdJuStl8o6oY2NR6g/U6/6LjuvtsuUEJ+U5izP13mk7/Kny4CWd
+            gND3PQwSjcshQMjX3I2gQb/BF3nDAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+            BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQiQSgz9/E5RrQRtJ+DhR/MBNqsuDAV
+            BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQAs3CUCrfFk
+            u1qM6MZTC97atIjnl6rwxi9Wm0s+mHpM4oeVs8AYXR3dgRs+0UfnY+3NAvVWa/sO
+            ycil1SnWRWfHMnk7m0HXuc2bPW+sJRsxVhbpdrtPorzkmbqwK63s8xKPfZB6wcM3
+            1H7rYSE3C29PiQxBb5TpwLQCRXNlhcUGQ+afDA7d/iO6gkhxBcaPsLtcaI1aUgSa
+            MjH5AxO+FM+2stVlxogp2/yhiZoPMIbK5GAcW24w7jSgasfCAu/BgL/rVsxbGv8u
+            8IwwA9KkG5ehPUZnccudcCQ/fZYjZ81hbmWg3Ctr3gxc6h9GGnwHvDB5bb733YY5
+            PtxX4CNeb6UN
+            -----END CERTIFICATE-----
+        EOT -> null
+      - completed              = true -> null
+      - context_name           = "kind-hotel" -> null
+      - endpoint               = "https://127.0.0.1:63141" -> null
+      - id                     = "hotel-" -> null
+      - kubeconfig             = <<-EOT
+            apiVersion: v1
+            clusters:
+            - cluster:
+                certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJQlYyMkJrVDFjdDh3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1ESXlNekExTVRkYUZ3MHpOakV4TWpreU16RXdNVGRhTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUUM1WXFpb2pyZ0xUeE1ZQU85Um5wTlhRaXNmRSt0TGVoNGZ2azdsMTNXWHp3c3VHd0lITy9YRmg2OEUKck93RG9yVmF6eVppa3dKaE1hRDZuWE9JL3FyUlhCRE1Md1RQYlZCR01QR0NSaTArTXpjUkxld3o5VFZ4VU85egpMKzR3VmpLSVhOU3ZSQkVEejlxYlF1RmFCOTRJMHR1QWw0S0xIblYrdVo2VWFHaStkeFJBSVdRN0FXcGgzVmpVCnl5Rk41ak81NzhOWGJqYS8zdGdxZzFNMG9FSytsRUVRd1hTWVovWThKTmRiYzBHbVN4dUg4aFRFM2kxYnBCUzEKbWVxODZ0b0Iya3R6UlJkSnVTdGw4bzZvWTJOUjZnL1U2LzZManV2dHN1VUVKK1U1aXpQMTNtazcvS255NENXZApnTkQzUFF3U2pjc2hRTWpYM0kyZ1FiL0JGM25EQWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJRaVFTZ3o5L0U1UnJRUnRKK0RoUi9NQk5xc3VEQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQXMzQ1VDcmZGawp1MXFNNk1aVEM5N2F0SWpubDZyd3hpOVdtMHMrbUhwTTRvZVZzOEFZWFIzZGdScyswVWZuWSszTkF2VldhL3NPCnljaWwxU25XUldmSE1uazdtMEhYdWMyYlBXK3NKUnN4VmhicGRydFBvcnprbWJxd0s2M3M4eEtQZlpCNndjTTMKMUg3cllTRTNDMjlQaVF4QmI1VHB3TFFDUlhObGhjVUdRK2FmREE3ZC9pTzZna2h4QmNhUHNMdGNhSTFhVWdTYQpNakg1QXhPK0ZNKzJzdFZseG9ncDIveWhpWm9QTUliSzVHQWNXMjR3N2pTZ2FzZkNBdS9CZ0wvclZzeGJHdjh1CjhJd3dBOUtrRzVlaFBVWm5jY3VkY0NRL2ZaWWpaODFoYm1XZzNDdHIzZ3hjNmg5R0dud0h2REI1YmI3MzNZWTUKUHR4WDRDTmViNlVOCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                server: https://127.0.0.1:63141
+              name: kind-hotel
+            contexts:
+            - context:
+                cluster: kind-hotel
+                user: kind-hotel
+              name: kind-hotel
+            current-context: kind-hotel
+            kind: Config
+            users:
+            - name: kind-hotel
+              user:
+                client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLVENDQWhHZ0F3SUJBZ0lJVUlNbFJ6VkdyZHN3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1ESXlNekExTVRkYUZ3MHlOekV5TURJeU16RXdNVGRhTUR3eApIekFkQmdOVkJBb1RGbXQxWW1WaFpHMDZZMngxYzNSbGNpMWhaRzFwYm5NeEdUQVhCZ05WQkFNVEVHdDFZbVZ5CmJtVjBaWE10WVdSdGFXNHdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFDdlQyVU0KL1Q4L1AwamY4UmJVdm5FYkJzaDBtd0Y2MXJyV2N0VDQ0ZW9zcCtFMDVWSU5VeWFZRVFiZUFMOXJldWRvdHd2SwpDZCt4UDZ3aWdtaFdmUGdQMlRPZDQyV25Bc3hEZWU3ZkVtWjFMYUhoK1djbVJHS2lzNUYwK3pMdFA0VmloZUN0CktWK2VJako2NUhEdGY4VjNNQUtlSjlmMkQreXE1Q3ZmQ3ExSUwzVXVGZXF2amRPZEpIa1UvQkxIRkdMclRRbUsKVDM4TUVLM1RoeW5TMmRCbEQ4dWtvblFSb2NBOVRuRWk2d1VlQmxRWFFjMFBITUdLcEEyRXNqSFZiWTFiN1E5dQp2NFl4eGNSSTZjWCtNNnRibi96eWlXSUFrY1dLSGh1S2QzNWJ3c203bjJkRlp4VjlYT2c0a081emFGRVhPWFBDCjlHVDFZZGNRQmFYWFAxMi9BZ01CQUFHalZqQlVNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUsKQmdnckJnRUZCUWNEQWpBTUJnTlZIUk1CQWY4RUFqQUFNQjhHQTFVZEl3UVlNQmFBRkNKQktEUDM4VGxHdEJHMApuNE9GSDh3RTJxeTRNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJ5cFQ1SDRkbERFVHdibDM5L3lGVVFvN1lGCnBwWnBDZjBuQ1B2MzhaQWRjYk5UWUsyV2R4KzdBQ2htR1JUcjVKMEpXdmt3ZVRHSi9seUdsa0N6bHZ4U2x1dSsKb1F1RVg5YTRmbmYzZ2NTR3FoUks2VENEdHFQUkZqRXBBeFVCNmMzaFFQTVRQM2drN3V1RzhIWjZpZnJMTmpFZgo5UFJCY2QvbGVaN1QyZmMwTng4YnU0RnhRV0lQU1h3Qms1QjVRNXJjYUZnVUx4SUpvY0dGVzJqRXgyaElmOEgrCjBUQ1hKaHMwSlRWWkhTcHF5OVNaUFlseFZQRnlRam05bUNEN3RySmFKb2hSaDFiMWVFckp2bXhJQUs3d0VsK0cKNGZIR255eUZDQlk5ZHordEhmcDYvRkJCeGdlaGVHZmFuZWZMVm9ZMyt1SjlJRjIxdVc4bktybEVuQmppCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb3dJQkFBS0NBUUVBcjA5bERQMC9QejlJMy9FVzFMNXhHd2JJZEpzQmV0YTYxbkxVK09IcUxLZmhOT1ZTCkRWTW1tQkVHM2dDL2Ezcm5hTGNMeWduZnNUK3NJb0pvVm56NEQ5a3puZU5scHdMTVEzbnUzeEptZFMyaDRmbG4KSmtSaW9yT1JkUHN5N1QrRllvWGdyU2xmbmlJeWV1Unc3WC9GZHpBQ25pZlg5Zy9zcXVRcjN3cXRTQzkxTGhYcQpyNDNUblNSNUZQd1N4eFJpNjAwSmlrOS9EQkN0MDRjcDB0blFaUS9McEtKMEVhSEFQVTV4SXVzRkhnWlVGMEhOCkR4ekJpcVFOaExJeDFXMk5XKzBQYnIrR01jWEVTT25GL2pPclc1Lzg4b2xpQUpIRmloNGJpbmQrVzhMSnU1OW4KUldjVmZWem9PSkR1YzJoUkZ6bHp3dlJrOVdIWEVBV2wxejlkdndJREFRQUJBb0lCQUJ1N1JISGtrWit3cEJlQQpyS3Jrb1VHME5mdDBGYXpYME9CaGM5MFc1NU0renpvdDJHZnhNbGExd3M5VmNQSlFrOUNWdkJDdXRTcjF0b1lTCitPeE5nblFIV01udUVjTjBodGxaclhhdUUzVVB6ZDdRTkFmeW8yTzNZaGdPTUlVbEdqVjJsZzd1VDRqVlFnVDgKby94OXpML0k0WEVoUG1GWExZbnU1QjI1TTZZS1VMelNQanNDUzJSaFd3eHJPdmdVQkNUL1FtK1ZCeExILytCbwovUityTGRIM1R0RXoxRzd3QTJYNU9wbE8xZm90aEdqY0RuakNEL2d6M0pOTFlObXRNU2ZOMHBIc2sxS3FFZTgxClRWSERSTnN4QmUwL1hGRDZaNkFxaVdzaG1UT2NaODRjMGE5UXpKbVZBU1JTc0ZsVmttNENoSGdkWFVRWWpjYzQKbXBzQXpSa0NnWUVBeTdNZ2RvaWttbTlpOGVYcHRFYUV6YW93MU90VDQ0S2QvcnVpZ2tzbmhDaDkxNVdWUTBiZAphdzViWTlNTk83dmtpL3NNb0hKcngvRXl2SHhGVFlxeURURkI0TjY3MkR4OU9jOFpvejVWa20ycVdRYjZwVURBCkU2ZTVxMlh3azl0cStNdTlUV2hHZVlaM2grWTArZm1hUTNpWmkrZVB1dDc0dzFjOUtvampVVFVDZ1lFQTNGSkQKbFZ2ZHV4bThUcDIzcnlUeWpNOEtNWEIvYm1iR3MxU2VVRDhEN0Zqa0JCamRHSjlreU16QWFtczNYbFhyeVdLTQpkVjFLRHVkT1lXQldFamlPaVptTFN3UVlsc29iNTVCNTNoTVllNWdtMmgzQXVtdHlqMFk1b1I1YWFPRDBZNDVBCjRXOXRBNFZENHRIdVpaODN4ZDYweU9admVJcGdiL1ZmUkJOdUphTUNnWUVBbExUOGFneHZQbDg2dUtYRDYxdmYKNzlUak9VMWpQS0JLZjRDenJyTDI4a0F0UG9seEltQkZuTFlxZWNIRjAybmorMTBYWnJxaGZLSFZERTBjdXZNWgo4UStZckhWdVpQb2o0V1FUcjF6K1U1dkQxS0tIc01TSWRORHBkdnRBbW5DQXM0anBkZTArSmRISXlXbUNHMHZoCkZvaWdiOFpvNDErTDgrOW9NL2tqR2xFQ2dZQTlGLzZ2b3dySVFDbXNieVdwUm9pUHJUVzVZZVdrT3BHczFyRVQKdFhXa0N6NG5PTEhPaXh5S1plU1JYZXU3bC8zTEdTMnp1Y3U0ZUVHTzFRVHBCby9YN2lEbkMxcTZMWTh4VmluRQovK3lSRVM3czJzVS9yRjNYQnZVaURXV3FvWDZEUU1ZUy9TL3dndnJCSWMrR2xIRUZ5R3kvTE04S1VPek8vdTZNCjFRcDlHd0tCZ0R5NmthMGJCNmhFbUZVRlFySDQ1NldzRUIyRFNOZm1FNDlvLy9pQUJYQ3JuL2lJalNtbDY4TWQKdU94emV4Rzh6cHJDajZ2Nmd5Unc3Ylo1SG9YMXJ4c1QxTjYwWlhHT1E2R3d3ZTcyWXRQVU90akdPS3QrUzJFWApkTW90cUd2d01xT2MwU0s2WnIrekk0YnU5dHE5b3VyUEtwcFJ2SjBSSjdBamVQSm9mdHBUCi0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==
+        EOT -> null
+      - kubeconfig_path        = "C:\\Users\\User\\.kube\\config" -> null
+      - name                   = "hotel" -> null
+      - wait_for_ready         = true -> null
+
+      - kind_config {
+          - api_version               = "kind.x-k8s.io/v1alpha4" -> null
+          - containerd_config_patches = [] -> null
+          - feature_gates             = {} -> null
+          - kind                      = "Cluster" -> null
+          - runtime_config            = {} -> null
+
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {} -> null
+              - role                   = "control-plane" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_port_mappings {
+                  - container_port = 30080 -> null
+                  - host_port      = 8080 -> null
+                  - listen_address = "127.0.0.1" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {
+                  - "tier" = "data"
+                } -> null
+              - role                   = "worker" -> null
+                # (1 unchanged attribute hidden)
+            }
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {
+                  - "tier" = "app"
+                } -> null
+              - role                   = "worker" -> null
+                # (1 unchanged attribute hidden)
+            }
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {
+                  - "tier" = "app"
+                } -> null
+              - role                   = "worker" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - context_name    = "kind-hotel" -> null
+  - endpoint        = "https://127.0.0.1:63141" -> null
+  - kubeconfig_path = "C:\\Users\\User\\.kube\\config" -> null
+kind_cluster.this: Destroying... [id=hotel-]
+kind_cluster.this: Destruction complete after 6s
+
+Destroy complete! Resources: 1 destroyed.

@@ -1,0 +1,23 @@
+$ gh run list --limit 20
+46998926473  success  main  dc5912b  push  Merge pull request #2 from YsAuRnOfSiLrAeV/k8s/manifests
+46998915346  success  main  7368a17  push  Merge pull request #3 from YsAuRnOfSiLrAeV/fix/compose-kafka-topic
+46998686893  success  fix/compose-kafka-topic  c2d06ea  pull_request  Create the Kafka topic before the audit consumers start
+46998680281  success  fix/compose-kafka-topic  c2d06ea  push  Take the topic partition count from .env instead of a magic number
+46998590889  success  fix/compose-kafka-topic  5db22c2  pull_request  Create the Kafka topic before the audit consumers start
+46998554685  success  k8s/manifests  6046b19  pull_request  Kubernetes manifests and failover demo
+46998542236  success  k8s/manifests  6046b19  push  Force LF line endings for shell scripts
+46992243950  success  infra/terraform  1ddb44c  push  Define the local kind cluster in Terraform
+46992243735  success  main  c0fd241  push  Merge branch infra/terraform: kind cluster as code
+46990889407  success  fix/compose-kafka-topic  5db22c2  push  Create the Kafka topic before the audit consumers start
+46990862196  success  feat/ops-endpoints  ba32081  push  Fix schema creation when run as python -m app.common.db
+46989762023  success  feat/ops-endpoints  69ca556  push  Add /ready readiness probe that checks only the database
+46978129288  success  main  2696e9d  push  Merge pull request #1 from YsAuRnOfSiLrAeV/ci/pipeline
+46978087708  success  ci/pipeline  4e5529b  pull_request  Ci/pipeline
+46976291812  success  ci/pipeline  4e5529b  push  Run pytest as a module so the app package is importable in CI
+46974991860  failure  ci/pipeline  c411b4a  push  Add product definition and write-up skeleton
+46974581751  failure  ci/pipeline  908d723  push  Add CI workflow: lint, test with JUnit report, build and push images
+
+$ gh pr list --state all
+3	Create the Kafka topic before the audit consumers start	fix/compose-kafka-topic	MERGED	2026-12-02T23:53:03Z
+2	Kubernetes manifests and failover demo	k8s/manifests	MERGED	2026-12-02T23:52:47Z
+1	Ci/pipeline	ci/pipeline	MERGED	2026-12-02T21:47:05Z

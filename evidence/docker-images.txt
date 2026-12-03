@@ -1,0 +1,6 @@
+$ docker images
+REPOSITORY                   TAG         SIZE
+naive-single-stage           latest      1.78GB
+final-migrate                latest      337MB
+final-reservation            latest      337MB
+final-audit                  latest      337MB
