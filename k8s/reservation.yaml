@@ -70,6 +70,12 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+          # On shutdown wait before SIGTERM reaches uvicorn, so the pod is removed from the
+          # Service endpoints first. Without it, a rolling update dropped 4 of 170 requests.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
           # Readiness: the database answers. Fails fast so a bad pod leaves the Service quickly.
           readinessProbe:
             httpGet: { path: /ready, port: 8000 }
