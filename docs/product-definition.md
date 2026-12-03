@@ -28,7 +28,7 @@ This is why the service runs with several replicas, health checks and an automat
 ## Operations implemented
 
 1. Create a reservation - `POST /reservations` (saved in PostgreSQL, event published to Kafka).
-2. Get a reservation - `GET /reservations/{id}` (planned in this project).
+2. Get a reservation - `GET /reservations/{id}` (added in this project).
 3. Asynchronous audit - the audit service consumes every reservation event from Kafka and writes an AuditEntry.
 
 Health endpoint: `GET /health`.
